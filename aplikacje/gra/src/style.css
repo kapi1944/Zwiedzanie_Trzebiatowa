@@ -145,18 +145,24 @@ p {
 main {
   padding: 8px 20px calc(32px + env(safe-area-inset-bottom, 0px));
 }
-.powitanie {
-  padding-top: 36px;
+.powitanie .wprowadzenie {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  max-width: 26rem;
+  margin: 0 auto;
+  color: var(--kolor-tekst-pomocniczy);
 }
-.wprowadzenie {
-  font-size: 1.22rem;
-  max-width: 28rem;
-}
-.linia-regi {
-  font-size: 5rem;
-  line-height: 1;
-  color: var(--kolor-metal);
-  margin: 24px 0;
+.powitanie .linia-regi {
+  width: 44px;
+  height: 44px;
+  margin: 18px auto;
+  border: 3px double var(--kolor-metal);
+  border-radius: 50%;
+  background: var(--kolor-poswiata);
+  color: var(--kolor-pieczec);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  line-height: 38px;
 }
 .uwaga {
   font-size: 0.875rem;
@@ -284,9 +290,6 @@ pre {
   }
   .naglowek {
     padding: calc(24px + env(safe-area-inset-top, 0px)) 48px 24px;
-  }
-  .powitanie {
-    padding-top: 64px;
   }
 }
 @media (max-width: 759px) {
@@ -506,9 +509,94 @@ button.glowny:not(:disabled):active {
   box-shadow: var(--cien-panelu);
 }
 .powitanie {
-  margin-top: 24px;
-  padding: 32px var(--odstep-panelu);
+  position: relative;
+  margin: var(--odstep-sekcji) 0;
+  padding: 28px var(--odstep-panelu);
   border-top: 3px double var(--kolor-metal);
+  background:
+    radial-gradient(ellipse at 50% 0, var(--kolor-poswiata), transparent 70%),
+    linear-gradient(135deg, var(--kolor-powierzchnia), var(--kolor-pergamin));
+  text-align: center;
+}
+.powitanie::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--kolor-obramowanie);
+  border-radius: var(--promien-komponentu);
+  opacity: 0.45;
+  pointer-events: none;
+}
+.powitanie > .etykieta {
+  margin: 0 0 16px;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--kolor-metal);
+}
+.powitanie h1 {
+  max-width: 10em;
+  margin: 0 auto 18px;
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  line-height: 1.08;
+}
+.powitanie > p:not(.etykieta, .wprowadzenie, .uwaga) {
+  max-width: 30rem;
+  margin: 0 auto 24px;
+}
+.powitanie > button {
+  display: block;
+  max-width: 26rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.powitanie > .glowny {
+  min-height: 54px;
+  border: 3px double var(--kolor-metal);
+  box-shadow: var(--cien-panelu);
+}
+.powitanie > button + p:not(.uwaga) {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--kolor-tekst-pomocniczy);
+}
+.powitanie > .uwaga {
+  max-width: 30rem;
+  margin: 20px auto 0;
+  padding-top: 16px;
+  border-top: var(--obramowanie-komponentu);
+  font-size: 0.8125rem;
+}
+@media (max-width: 759px) {
+  .powitanie {
+    padding-block: 22px;
+  }
+  .powitanie > .etykieta {
+    margin-bottom: 12px;
+  }
+  .powitanie h1 {
+    margin-bottom: 16px;
+  }
+  .powitanie .linia-regi {
+    margin-block: 12px;
+  }
+  .powitanie > p:not(.etykieta, .wprowadzenie, .uwaga) {
+    margin-bottom: 20px;
+    line-height: 1.55;
+  }
+  .powitanie > .uwaga {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+}
+@media (min-width: 760px) {
+  .powitanie {
+    margin-top: 32px;
+    padding: 44px 40px 36px;
+  }
+  .powitanie .linia-regi {
+    margin-block: 24px;
+  }
 }
 .narracja {
   padding: var(--odstep-panelu);
